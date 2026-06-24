@@ -1,0 +1,20 @@
+CREATE TABLE sales (Id int,Name text,Location text,Amount int );
+INSERT INTO sales VALUES (1, 'Ali', 'Muscat', 100);
+INSERT INTO sales VALUES (2, 'Sara', 'Muscat', 200);
+INSERT INTO sales VALUES (3, 'Ali', 'Dubai', 150);
+INSERT INTO sales VALUES (4, 'Noor', 'Dubai', 300);
+INSERT INTO sales VALUES (5, 'Sara', 'Muscat', 50);
+INSERT INTO sales VALUES (6, 'Ali', 'Muscat', 120);
+SELECT * from sales;
+SELECT location ,MAX(amount) from sales;
+SELECT location ,MIN(amount) from sales;
+SELECT location ,AVG(amount) from sales;
+SELECT location ,SUM(amount) AS amount_sale from sales GROUP BY location;
+SELECT location ,MAX(amount) AS max_sale from sales GROUP BY location;
+SELECT location ,SUM(amount) AS total_sale from sales GROUP BY location ORDER BY total_sale DESC;
+SELECT name ,SUM(amount) AS total_spent from sales GROUP BY name ORDER BY total_spent ASC;
+SELECT name ,COUNT(*) FROM sales GROUP BY name;
+SELECT * FROM sales ORDER BY amount DESC LIMIT 1;
+SELECT * FROM sales WHERE amount <200;
+SELECT location, SUM(amount) AS total_sales FROM sales GROUP BY location HAVING total_sales > 200 ORDER BY total_sales DESC;
+
